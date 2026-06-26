@@ -2,198 +2,121 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Suraj Mishra</title>
 
-<title>Projects | Suraj Mishra</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-
-<!-- Bootstrap -->
-<link 
-href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-rel="stylesheet">
-
-
-<link rel="stylesheet" href="/css/style.css">
-
-
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
 </head>
-
 
 <body>
 
+    <!-- NAVBAR -->
+    <%- include("partials/navbar") %>
 
-<!-- Navbar -->
-<%- include("partials/navbar") %>
+    <!-- PROJECTS SECTION -->
+    <section class="projects-section py-5">
 
+        <div class="container">
 
+            <!-- HEADER -->
+            <div class="text-center mb-5">
 
-<section class="projects-section container py-5">
+                <h1 class="display-4 fw-bold">
+                    My <span class="text-accent">Projects</span>
+                </h1>
 
+                <p class="text-light-emphasis">
+                    Some of my latest development and data projects
+                </p>
 
+            </div>
 
-<div class="text-center mb-5">
+            <!-- PROJECT GRID -->
+            <div class="row g-4">
 
+                <% projects.forEach(project => { %>
 
-<h1 class="display-4 fw-bold">
+                <div class="col-lg-4 col-md-6">
 
-My 
-<span>
-Projects
-</span>
+                    <div class="project-card h-100">
 
-</h1>
+                        <!-- IMAGE -->
+                        <img src="<%= project.image || '/images/projects/default.png' %>"
+                            class="img-fluid project-img"
+                            alt="Project Image">
 
+                        <!-- CONTENT -->
+                        <div class="p-4">
 
-<p>
-Some of my latest development and data projects
-</p>
+                            <h3 class="fw-bold">
+                                <%= project.title %>
+                            </h3>
 
+                            <p class="text-light-emphasis">
+                                <%= project.description %>
+                            </p>
 
-</div>
+                            <h6 class="mt-3">
+                                Tech Stack:
+                            </h6>
 
+                            <p class="tech text-muted">
+                                <%= project.tech %>
+                            </p>
 
+                            <!-- BUTTONS -->
+                            <div class="d-flex gap-2 mt-3 flex-wrap">
 
+                                <a href="<%= project.github %>"
+                                    target="_blank"
+                                    class="btn btn-outline-info btn-sm">
 
+                                    GitHub
+                                </a>
 
-<div class="row g-4">
+                                <a href="<%= project.live %>"
+                                    target="_blank"
+                                    class="btn btn-info btn-sm">
 
+                                    Live Demo
+                                </a>
 
+                            </div>
 
-<% projects.forEach(project => { %>
+                        </div>
 
+                    </div>
 
+                </div>
 
-<div class="col-lg-4 col-md-6">
+                <% }) %>
 
+            </div>
 
-<div class="project-card">
+        </div>
 
+    </section>
 
+    <!-- FOOTER -->
+    <%- include("partials/footer") %>
 
-<!-- Project Image -->
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
-<img 
-src="<%= project.image || '/images/projects/default.png' %>"
-class="img-fluid rounded-top"
-alt="Project Image">
-
-
-
-
-
-<div class="p-4">
-
-
-<h3>
-
-<%= project.title %>
-
-</h3>
-
-
-
-<p>
-
-<%= project.description %>
-
-</p>
-
-
-
-<h6>
-Tech Stack:
-</h6>
-
-
-<p class="tech">
-
-<%= project.tech %>
-
-</p>
-
-
-
-
-<div class="mt-3">
-
-
-<a 
-href="<%= project.github %>"
-target="_blank"
-class="btn btn-outline-info">
-
-GitHub
-
-</a>
-
-
-
-<a 
-href="<%= project.live %>"
-target="_blank"
-class="btn btn-info">
-
-Live Demo
-
-</a>
-
-
-</div>
-
-
-
-</div>
-
-
-
-</div>
-
-
-</div>
-
-
-
-<% }) %>
-
-
-
-</div>
-
-
-</section>
-
-
-
-
-
-<!-- GSAP -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
-
-<script>
-
-
-gsap.from(".project-card",
-{
-
-y:80,
-
-opacity:0,
-
-duration:1,
-
-stagger:0.2
-
-});
-
-
-
-</script>
-
-
+    <script>
+        gsap.from(".project-card", {
+            y: 60,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.15
+        });
+    </script>
 
 </body>
 

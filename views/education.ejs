@@ -2,119 +2,85 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education | Suraj Mishra</title>
 
-<title>Education | Suraj Mishra</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-
-<link 
-href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-rel="stylesheet">
-
-
-<link rel="stylesheet" href="/css/style.css">
-
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
 </head>
-
 
 <body>
 
+    <!-- NAVBAR -->
+    <%- include("partials/navbar") %>
 
-<%- include("partials/navbar") %>
+    <!-- EDUCATION SECTION -->
+    <section class="education-section py-5">
 
+        <div class="container">
 
+            <!-- HEADING -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold">
+                    My <span class="text-accent">Education</span>
+                </h1>
 
-<section class="education-section container py-5">
+                <p class="text-muted">
+                    My academic journey and qualifications so far
+                </p>
+            </div>
 
+            <!-- CARD -->
+            <div class="education-card row g-0 align-items-center">
 
-<h1 class="display-4 fw-bold text-center mb-5">
+                <!-- IMAGE -->
+                <div class="col-lg-5">
+                    <img src="/images/kit.jpg"
+                        class="college-img img-fluid"
+                        alt="Kanpur Institute of Technology">
+                </div>
 
-My <span>Education</span>
+                <!-- CONTENT -->
+                <div class="col-lg-7 p-4 p-lg-5">
 
-</h1>
+                    <h2 class="fw-bold">
+                        Bachelor of Computer Applications (BCA)
+                    </h2>
 
+                    <h4 class="mt-2 text-accent">
+                        Kanpur Institute of Technology
+                    </h4>
 
+                    <p class="mt-4 text-light-emphasis">
+                        I am currently pursuing my <b>BCA Final Year</b>, focusing on
+                        full-stack web development, data structures, and modern web technologies.
+                    </p>
 
+                    <p class="text-light-emphasis">
+                        Expected Completion: <b>2027</b>
+                    </p>
 
-<div class="education-card row align-items-center">
+                    <div class="mt-4">
+                        <span class="education-status">
+                            🎓 Currently Studying
+                        </span>
+                    </div>
 
+                </div>
 
+            </div>
 
-<!-- College Image -->
+        </div>
 
-<div class="col-lg-5 p-0">
+    </section>
 
-
-<img 
-src="/images/kit.jpg"
-class="college-img"
-alt="Kanpur Institute of Technology">
-
-
-</div>
-
-
-
-
-
-<!-- Education Details -->
-
-<div class="col-lg-7 p-5">
-
-
-<h2>
-Bachelor of Computer Applications (BCA)
-</h2>
-
-
-<h4>
-Kanpur Institute of Technology
-</h4>
-
-
-<p class="mt-4">
-
-I am currently pursuing my 
-<b>BCA Final Year</b>.
-
-</p>
-
-
-
-<p>
-
-Expected Completion:
-
-<b>
-2027
-</b>
-
-</p>
-
-
-
-<div class="education-status">
-
-🎓 Currently Studying
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-</section>
-
-
-
-<%- include("partials/footer") %>
-
-
+    <!-- FOOTER -->
+    <%- include("partials/footer") %>
 
 </body>
 
